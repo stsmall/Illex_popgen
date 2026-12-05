@@ -1,6 +1,7 @@
 """Supplementary Figs S2 and S19: per-SNP geographic Hudson FST across the 45 NAFO-division
 pairs, every biallelic SNP with pooled MAF > 0.05, against a permutation null (division labels
-shuffled among individuals). Inputs from pipeline/steps/17_ensemble_scan/scripts/perm_outlier_test.py."""
+shuffled among individuals, 100 shuffles). Inputs from pipeline/steps/17_ensemble_scan/scripts/perm_outlier_test.py
+(results_np100, written by fst_maf05/run_np100.sh)."""
 import os, sys, json
 os.environ.setdefault("MPLCONFIGDIR", "/dev/shm/mplcache")
 _HERE = os.path.dirname(os.path.abspath(__file__)); _ROOT = os.path.dirname(_HERE)
@@ -9,7 +10,7 @@ from figstyle import apply, C, despine
 apply()
 import numpy as np, pandas as pd, matplotlib.pyplot as plt
 
-R = sys.argv[1] if len(sys.argv) > 1 else "/sietch_colab/data_share/illex/popgen_data/analysis/steps/17_ensemble_scan/fst_maf05/results"
+R = sys.argv[1] if len(sys.argv) > 1 else "/sietch_colab/data_share/illex/popgen_data/analysis/steps/17_ensemble_scan/fst_maf05/results_np100"
 OUT = os.path.join(_ROOT, "supp_figures")
 S = json.load(open(f"{R}/fst_perm_summary.json")); T = S["thresholds"]
 H = np.load(f"{R}/fst_hist.npz"); Q = np.load(f"{R}/fst_quantiles.npz")

@@ -77,7 +77,7 @@ The coalescent class was tested by comparing the normalised folded genome-wide S
 \paragraph{Genotype-based statistics.}
 Statistics that need individual genotypes were computed with pg\_gpu \citep{pggpu} from the filtered VCF.
 Windowed $\pi$, $\dxy$ and Hudson $\Fst$ between arrangements used biallelic SNPs in 100-kb windows, with the 2a/2a
-($n=223$) and 2+/2+ ($n=97$) homozygotes as the two populations and missing genotypes included pairwise. The between-division $\Fst$ matrix (Hudson), the linkage-disequilibrium triangles (genotype $r^2$ among common SNPs), and the principal-component analyses were computed the same way. The per-SNP geographic $\Fst$ scans (Supplementary Figs.~S3, S4) used plink2 \citep{chang2015plink2} to filter and count alleles at every biallelic SNP with a minor-allele frequency above 0.05 in the pooled 620 individuals from the ten divisions with more than one sample, the 618 retained and the two excluded afterwards (division 3N, with a single individual, was excluded). Per-division allele counts were converted to Hudson $\Fst$ for each of the 45 division pairs \citep{bhatia2013}, at sites genotyped in at least 40 individuals in that pair and with at least two alleles in each division. The per-SNP value is the ratio of averages over informative pairs (the sum of the numerators over the sum of the denominators), without clipping, keeping sites informative in at least 20 of the 45 pairs. Of the 23{,}892{,}020 SNPs passing the frequency filter, 20{,}276{,}930 met this criterion, 20{,}117{,}984 of them on the 45 autosomes (133{,}957 in the chromosome-2 inversion) and 158{,}946 on the Z chromosome. The null was built by shuffling division labels among the individuals 20 times (division sizes kept) and recomputing $\Fst$ at the same SNPs in the same way. Thresholds are quantiles of the pooled null over the autosomes outside the chromosome-2 inversion ($3.996\times10^{8}$ values), and the expected count above each threshold is the number of SNPs times the null tail rate.
+($n=223$) and 2+/2+ ($n=97$) homozygotes as the two populations and missing genotypes included pairwise. The between-division $\Fst$ matrix (Hudson), the linkage-disequilibrium triangles (genotype $r^2$ among common SNPs), and the principal-component analyses were computed the same way. The per-SNP geographic $\Fst$ scans (Supplementary Figs.~S3, S4) used plink2 \citep{chang2015plink2} to filter and count alleles at every biallelic SNP with a minor-allele frequency above 0.05 in the pooled 620 individuals from the ten divisions with more than one sample, the 618 retained and the two excluded afterwards (division 3N, with a single individual, was excluded). Per-division allele counts were converted to Hudson $\Fst$ for each of the 45 division pairs \citep{bhatia2013}, at sites genotyped in at least 40 individuals in that pair and with at least two alleles in each division. The per-SNP value is the ratio of averages over informative pairs (the sum of the numerators over the sum of the denominators), without clipping, keeping sites informative in at least 20 of the 45 pairs. Of the 23{,}892{,}020 SNPs passing the frequency filter, 20{,}276{,}930 met this criterion, 20{,}117{,}984 of them on the 45 autosomes (133{,}957 in the chromosome-2 inversion) and 158{,}946 on the Z chromosome. The null was built by shuffling division labels among the individuals 100 times (division sizes kept) and recomputing $\Fst$ at the same SNPs in the same way. Thresholds are quantiles of the pooled null over the autosomes outside the chromosome-2 inversion ($1.998\times10^{9}$ values), and the expected count above each threshold is the number of SNPs times the null tail rate.
 
 Between-division $\Fst$ values (main-text Fig.~6c) are slightly negative and scale with the inverse of the division sample sizes (Pearson $r=-0.98$ with $1/n_1+1/n_2$), so they reflect sample size rather than structure. Because Tajima's $D$ depends on sample size under population growth, the division medians in Fig.~6 ($-1.26$ to $-1.64$, at most 25 individuals per division) are not directly comparable to the genome-wide $D$ of $-2.07$ from all individuals, and projecting the genome-wide spectrum to 25 individuals gives $D=-1.50$.
 
@@ -274,13 +274,13 @@ collapsed duplications and those at 0.90 or less as under-mapped, and the fracti
     Hudson $\Fst$ across all 45 NAFO-division pairs for every biallelic SNP with minor-allele frequency above 0.05
     ($\geq$40 genotyped individuals per pair, ratio of averages over $\geq$20 informative pairs). \textbf{(a)}~On the autosomes
     outside the inversion (19{,}984{,}027 SNPs), the empirical distribution (blue) matches the permutation null (grey),
-    built by shuffling division labels among individuals 20 times, which keeps genotype calling, missingness, the
-    allele-frequency spectrum and linkage. Empirical maximum $\Fst=0.371$ against a null maximum of $0.583$.
+    built by shuffling division labels among individuals 100 times, which keeps genotype calling, missingness, the
+    allele-frequency spectrum and linkage. Empirical maximum $\Fst=0.371$ against a null maximum of $0.607$.
     \textbf{(b)}~On chromosome~2, the inverted region (green) is no more geographically differentiated than the collinear
     remainder, so the inversion is non-clinal and its $\Fst\approx0.36$ is between karyotypes, not geography.
     Its upper tail is lighter than the null (66 SNPs above the null 99.9th percentile against 134 expected).
-    \textbf{(c)}~SNPs above the null 99.9th, 99.99th and 99.999th percentiles (22{,}562, 2{,}319 and 249) are within the
-    permutation range ($19{,}979\pm2{,}154$, $1{,}998\pm352$ and $200\pm54$, permutation $p=0.19$, $0.24$ and $0.29$),
+    \textbf{(c)}~SNPs above the null 99.9th, 99.99th and 99.999th percentiles (22{,}452, 2{,}333 and 252) are within the
+    permutation range ($19{,}978\pm2{,}262$, $1{,}998\pm352$ and $200\pm52$, permutation $p=0.16$, $0.20$ and $0.18$),
     and no SNP exceeds the null maximum, so a scan for local adaptation that the diversity-based sweep tests could miss
     returns no candidates. Because the minor-allele-frequency filter is applied to the pooled 620 individuals, a variant
     private to one small division can fall below it (a SNP fixed only in 3O, with 16 individuals, has a pooled frequency
@@ -293,9 +293,9 @@ collapsed duplications and those at 0.90 or less as under-mapped, and the fracti
   \includegraphics[width=\linewidth]{figS4_fst_genomewide.png}
   \caption{\textbf{Genome-wide per-SNP $\Fst$ finds no differentiation outlier.} Per-SNP Hudson $\Fst$ of
     \cref{sfig:fstsnp} along the genome (20{,}276{,}930 SNPs with minor-allele frequency above 0.05 that are informative in at least 20 division pairs, 20{,}117{,}984 on the autosomes and 158{,}946 on the Z, every SNP shown).
-    \textbf{(a)}~No SNP exceeds the permutation-null maximum ($0.583$, dashed). The 2{,}327 SNPs above the null
+    \textbf{(a)}~No SNP exceeds the permutation-null maximum ($0.607$, dashed). The 2{,}341 SNPs above the null
     99.99th percentile ($0.075$, dotted) on the autosomes match the number expected by chance and are spread across
-    all chromosomes. The chromosome-2 inversion is green. chrZ (blue) exceeds the null tail (187 SNPs above the
+    all chromosomes. The chromosome-2 inversion is green. chrZ (blue) exceeds the null tail (188 SNPs above the
     99.99th percentile against 16 expected) because division sex ratios differ and females are hemizygous, and it is
     shown for completeness. \textbf{(b)}~Upper-tail quantiles of the observed against the permutation null. The
     autosomes outside the inversion follow the identity line, and the inversion lies below it.}
