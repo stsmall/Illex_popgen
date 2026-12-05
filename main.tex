@@ -48,7 +48,7 @@
 \begin{enumerate}\itemsep0pt
 \item Stairway Plot 2 dip at 1{,}200--3{,}000 generations is not tested (minor 20).
 \item Archived versioned releases (Zenodo DOIs) of the manuscript repository, msinv, pg\_gpu and degenotate (minor 65, M10), data accessions, EnTAP and LiftOn versions (not recorded on the analysis machine, Table~S10), funding and contributions, ``Draft \today''.
-\item Analyses still open: M7 power simulation not run, M8 gene-length-matched GO null and size-matched BGS comparison.
+\item Analyses still open: M7 power simulation not run.
 \end{enumerate}}
 
 % =====================================================================
@@ -283,19 +283,20 @@ Tier-1 total of 627 (\cref{fig:selection}, Supplementary Fig.~S24).
 
 \paragraph{Neurodevelopment and photoreception.}
 The 623 autosomal Tier-1 calls overlap 885 genes (475 with GO annotation). Of the 623 calls, 190 (30\%) overlap no gene model and so do not enter the enrichment analyses. A gene-ontology enrichment against the
-annotated-gene background (Fisher's exact test with Benjamini--Hochberg FDR, \citealt{benjamini1995}) returns 124 terms at FDR$<$0.05 (Supplementary Fig.~S25, Table~S6). The test does not control for gene length, and genes overlapping 100-kb windows are biased toward long genes. The terms are dominated by neural development 
+annotated-gene background (Fisher's exact test with Benjamini--Hochberg FDR, \citealt{benjamini1995}) returns 124 terms at FDR$<$0.05 (Supplementary Fig.~S25, Table~S6). The test does not control for gene length, and genes overlapping 100-kb windows are biased toward long genes, so the folds were also compared with 1{,}000 circular shifts of the calls along each chromosome, which keep the number, width and spacing of the calls and with them the gene-length bias (Supplementary Methods). The terms are dominated by neural development 
 (neurogenesis, generation of neurons, neuron development, neuron-projection and cell morphogenesis, at 1.5--1.8-fold), 
 together with transcriptional and RNA-regulatory control, and a weaker light-response signal
-(response to light stimulus 1.9-fold, response to radiation 1.8-fold). The hard-sweep calls alone give 98 terms at FDR$<$0.05, 85 of them among the 124 and including every term in Supplementary Table~S6 and both light-response terms, and the disjoint soft-sweep set, with 142 GO-annotated genes against 333 for the hard calls, has none at FDR$<$0.05. 
+(response to light stimulus 1.9-fold, response to radiation 1.8-fold). Against the shifted calls, the light-response and transcriptional folds lie well above chance (response to light stimulus 1.94 against a null mean of 1.14, $p=0.005$, response to radiation $p=0.013$, transcription by RNA polymerase~II $p=0.006$), and the neural folds less so (generation of neurons $p=0.019$, neuron-projection and cell morphogenesis $p=0.04$ and 0.03, neuron development $p=0.06$), because long genes raise their null folds to 1.25--1.34. The hard-sweep calls alone give 98 terms at FDR$<$0.05, 85 of them among the 124 and including every term in Supplementary Table~S6 and both light-response terms, and the disjoint soft-sweep set, with 142 GO-annotated genes against 333 for the hard calls, has none at FDR$<$0.05. 
 Because background selection also lowers diversity in gene-dense regions, we screened every Tier-1 call with the same per-region
 background-selection test used for the concordant set, retaining only calls whose local $\pi$ falls below the
 background-selection expectation given flanking coding density. This keeps 291 of the 623 (237 hard, 54
-soft). The BGS-robust set yields 151 terms at FDR$<$0.05, and every leading term's fold enrichment rises over the previous set, although fold enrichment also tends to rise as a gene set shrinks, 
+soft). The BGS-robust set yields 151 terms at FDR$<$0.05, and every leading term's fold enrichment rises over the previous set,
 including response to light stimulus $1.94\!\to\!3.15$ (FDR $2\times10^{-2}\!\to\!9\times10^{-5}$),
 response to radiation $1.76\!\to\!2.79$ (FDR $3\times10^{-2}\!\to\!2\times10^{-4}$),
 neuron-projection morphogenesis $1.81\!\to\!2.25$, cell morphogenesis $1.73\!\to\!2.24$,
 neuron development $1.59\!\to\!1.97$, generation of neurons $1.59\!\to\!1.90$,
 transcription by RNA polymerase~II $1.73\!\to\!2.08$ (Supplementary Fig.~S25).
+Because fold enrichment also rises as a gene set shrinks, we compared these folds with 1{,}000 random subsets of 291 Tier-1 calls drawn within deciles of flanking coding density. The BGS-robust folds exceed those of the subsets for the light-response terms ($p=0.001$ for both, against subset means of 2.05 and 1.88) and for the neural terms ($p=0.004$--0.023), but not for transcription by RNA polymerase~II ($p=0.13$), whose rise matches the effect of set size alone.
 The photoreception signal, the weakest in the full set, becomes the single most enriched theme after the BGS screen,
 and its more specific child terms (detection of light stimulus $2.5\!\to\!3.9$, phototransduction
 $2.5\!\to\!3.4$) move in the same direction, though with too few genes to reach significance. A shared-gene
