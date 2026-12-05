@@ -3,7 +3,8 @@
 Panel a: population size history (composite) -- Ne over time, overlaying (each with
     computed, not fabricated, uncertainty where available) Stairway Plot 2
     (median + 95% CI), the moments 2-epoch growth model + its Godambe (GIM)
-    parameter-CI envelope, and GONE2 recent Ne + its bootstrap CI band. Same plotting logic
+    parameter-CI envelope. GONE2 is not shown (dropped 2026-12-05: it needs every chromosome to span >20 cM, so it
+    cannot run at the ReLERNN rate of 0.24 cM/Mb, and an assumed rate is not informative). Same plotting logic
     and data as fig3a_demography_composite.py (same directory), the standalone
     version of this panel:
       - stairway: steps/08_demography/stairway_out/*.final.summary
@@ -11,11 +12,6 @@ Panel a: population size history (composite) -- Ne over time, overlaying (each w
         N0=6808096, T=769519 generations) + N(t) envelope from
         steps/08_demography/moments_godambe_uncert.json (GIM_uncert on a
         chromosome-block bootstrap of the folded SFS)
-      - GONE2: steps/10_gone2/gone_input.vcf_GONE2_Ne (all 43 autosomes, -r 1 i.e. an assumed
-        uniform 1 cM/Mb; generations 1-4 held at the generation-5 value) + its bootstrap band if one
-        exists. A rerun at the ReLERNN rate (-r 0.24, steps/10_gone2/r024/) is not shown: GONE2 needs
-        every chromosome to span >20 cM, so at 0.24 cM/Mb only 11 autosomes qualify and that run is
-        unstable in recent generations.
 
 Panel b: chr2 inversion frequency history of the derived 2a arrangement under the balancing model (B) with
     gene flux, the model favoured by the ABC-SMC model choice, with parameters from neural posterior estimation
@@ -42,16 +38,11 @@ import pandas as pd
 # =====================================================================
 STAIRWAY = ("/sietch_colab/data_share/illex/popgen_data/analysis/steps/08_demography/"
             "stairway_out/Illex_illecebrosus_baker633.final.summary")
-GONE2 = ("/sietch_colab/data_share/illex/popgen_data/analysis/steps/10_gone2/"
-         "gone_input.vcf_GONE2_Ne")
 GODAMBE = ("/sietch_colab/data_share/illex/popgen_data/analysis/steps/08_demography/"
            "moments_godambe_uncert.json")
-GONE2_BAND = ("/sietch_colab/data_share/illex/popgen_data/analysis/steps/10_gone2/"
-              "bootstrap/gone2_band.tsv")
 
 COL_STAIRWAY = C["accent"]   # "#0072B2" blue
 COL_MOMENTS = C["warm"]      # "#D55E00" vermillion
-COL_GONE2 = OKABE[3]         # "#009E73" bluish green
 
 N_ANC = 547928
 N0 = 6808096
@@ -67,12 +58,6 @@ sw = pd.read_csv(STAIRWAY, sep="\t")
 sw = sw.drop_duplicates(subset=["year"]).sort_values("year")
 sw = sw[sw["year"] > 0]
 
-g2 = pd.read_csv(GONE2, sep="\t").sort_values("Generation").reset_index(drop=True)
-# GONE2's earliest generations (1-4) are a clamped recent-generation artifact; extend the
-# line to the present by holding the first reliable estimate (generation 5) flat to gen 1.
-_ne5 = float(g2.loc[g2["Generation"] == 5, "Ne_diploids"].iloc[0])
-g2.loc[g2["Generation"] < 5, "Ne_diploids"] = _ne5
-
 # =====================================================================
 # Panel b data -- NPE posterior trajectories (model B, gene flux)
 # =====================================================================
@@ -81,7 +66,7 @@ tq = pd.read_csv(TRAJ)
 P_NOW = 0.602  # 2a frequency over the 619 karyotyped individuals (karyotype_final 223/299/97)
 
 # one consistent accent for the inversion-frequency data, distinct from the
-# three colours already spoken for in panel a (blue/vermillion/green)
+# colours already spoken for in panel a (blue/vermillion)
 COL_BB = OKABE[7]     # "#CC79A7" reddish purple
 
 # =====================================================================
@@ -109,23 +94,6 @@ ax_a.plot(sw["year"], sw["Ne_median"], color=COL_STAIRWAY, linewidth=1.4,
           zorder=4, label="Stairway Plot 2 (median, 95% CI)")
 ax_a.plot(t_moments, n_moments, color=COL_MOMENTS, linewidth=1.8, linestyle="--",
           zorder=5, label="moments 2-epoch growth (model, 95% GIM CI)")
-
-# GONE2 recent trajectory (bootstrap CI band drawn only if a real bootstrap exists)
-nrep = 0
-if GONE2_BAND is not None:
-    band = pd.read_csv(GONE2_BAND, sep="\t")
-    band = band[band["Generation"] >= 5]
-    nrep = int(band["n_rep"].iloc[0])
-if nrep > 0:
-    ax_a.fill_between(band["Generation"], band["Ne_2.5"], band["Ne_97.5"],
-                      color=COL_GONE2, alpha=0.18, linewidth=0, zorder=3,
-                      label="_nolegend_")
-_gone_lab = "GONE2 recent (LD-based, 1 cM/Mb)" if nrep == 0 else \
-            f"GONE2 recent (LD-based; {nrep}-rep bootstrap 95% CI)"
-ax_a.plot(g2["Generation"], g2["Ne_diploids"], color=COL_GONE2, linewidth=1.8,
-          zorder=6, label=_gone_lab)
-
-
 
 ax_a.set_xscale("log")
 ax_a.set_yscale("log")

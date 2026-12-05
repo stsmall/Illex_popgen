@@ -50,6 +50,7 @@ Supplementary figures are numbered by first citation in main.tex (renumbered 202
 | S26 | `figS25_go_network.png` | `plot_go_network.py` | GO enrichment map (BGS-robust sweep genes) |
 | S27 | `figS26_diversity_boxplots.png` | `plot_diversity.py` | Per-chromosome diversity & Tajima's D |
 | S28 | `figS27_karyotype_qc.png` | `plot_karyotype_qc.py` | Karyotype QC |
+| S29 | `figS29_ld_decay_zA.png` | `figS29_ld_decay_zA.py` | LD decay ($\sigma_D^2$), Z vs autosomes in ZZ males |
 
 ## Tables
 

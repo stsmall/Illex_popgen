@@ -69,7 +69,7 @@ do\_stat}, per chromosome and in 50-kb windows (10-kb step genome-wide, 50-kb st
 folded spectrum pooled across chromosomes is the input to the demographic models. Per-division statistics used the same options on at most 25 individuals per division (all individuals in 3O, 4S and 4T), and the Z was run in the 329
 confidently sexed males with data. Per-karyotype spectra and genotype-likelihood $\Fst$ between arrangements used the 2a/2a and
 2+/2+ homozygotes as separate sample sets. Stairway~Plot~2, moments (a two-epoch growth model fitted to the folded
-spectrum, with Godambe confidence intervals), and GONE2 were fitted as described in Supplementary Table~S10, and
+spectrum, with Godambe confidence intervals) were fitted as described in Supplementary Table~S10, and
 the moments model was checked by forward simulation, which reproduced the observed $\pi$ and Tajima's $D$.
 
 The coalescent class was tested by comparing the normalised folded genome-wide SFS, projected to 40 chromosomes, with expected shapes simulated in msprime (100 replicates of 2~Mb, branch-length spectra) under a constant-size Kingman coalescent, Kingman with the fitted growth history, and Beta$(2-\alpha,\alpha)$ coalescents without growth for $\alpha$ of 1.05 to 1.99 (\texttt{beta\_vs\_kingman.py} in \texttt{pipeline/steps/\allowbreak 15\_coalescent\_model}). Fits were scored by $L_1$, the summed absolute difference between observed and expected proportions across the 20 frequency classes, because with $8.5\times10^{7}$ projected sites multinomial likelihood differences are dominated by sample size. $L_1$ is 0.036 for Kingman with growth (singleton fraction 0.481 against 0.483 observed), 0.108 for the best Beta coalescent ($\alpha=1.35$, singleton fraction 0.516) and 0.537 for constant Kingman.
@@ -176,10 +176,10 @@ carry two Z copies. Two-locus statistics ($D^2$ and $\pi_2$, unbiased for unphas
 \citep{ragsdale2020unphased}) were computed with pg\_gpu \citep{pggpu} on accessible biallelic SNPs in 2-Mb windows,
 86 on the autosomes (at 10 and 40~Mb of each autosome, excluding the chromosome-2 inversion and the
 anomalous-diversity blocks) and nine spaced every 4~Mb along the Z, with SNP pairs binned by distance from 0 to
-5~kb. The decay of $\sigma_D^2=D^2/\pi_2$ with distance was fitted to the expectation of \citet{ohta1971} plus a
-constant sample-size term, giving the population-scaled rate $\rho=4N_e r$ per base for each chromosome class. The
-ratio $\rho_Z/\rho_A$ was also estimated without a model, as the distance rescaling that best superimposes the two
-decay curves. Confidence intervals come from 200 bootstrap resamples of windows. Because the Z recombines only in
+5~kb. The ratio of population-scaled recombination rates $\rho_Z/\rho_A$ ($\rho=4N_e r$) was estimated without a
+model, as the distance rescaling that best superimposes the two decay curves of $\sigma_D^2=D^2/\pi_2$. It was also
+estimated from fits of each curve to the expectation of \citet{ohta1971} plus a constant sample-size term, which
+do not follow the full shape of the decay but miss it alike in the two chromosome classes. Confidence intervals come from 200 bootstrap resamples of windows. Because the Z recombines only in
 males and spends two thirds of its time in them, $\rho_Z/\rho_A=(N_{e,Z}/N_{e,A})\,(4/3)\,r_m/(r_m+r_f)$, where
 $r_m$ and $r_f$ are the male and female per-generation rates and the male rate is taken to be the same on the Z
 and the autosomes. With $N_{e,Z}/N_{e,A}=3/4$, equal recombination in the two sexes predicts $\rho_Z/\rho_A=0.5$
@@ -198,9 +198,9 @@ autosomal genes matched to the Z genes by deciles of $d_N/d_S$ and of third-posi
 genes restricted to those above the autosomal median $d_N/d_S$. Confidence intervals come from 2{,}000 bootstrap
 resamples of genes within strata.
 
-Linkage disequilibrium decays at the same rate on the Z as on the autosomes, $\rho_Z/\rho_A=1.04$ (95\% CI
-0.88--1.28) from the decay fit and 1.08 (0.78--1.67) from curve rescaling, with $\rho_A=0.026$ per base
-(Supplementary Table~S9). Synonymous divergence is lower on the Z ($d_S=0.298$ vs 0.358, Mann--Whitney $p=0.009$),
+Linkage disequilibrium decays at the same rate on the Z as on the autosomes, $\rho_Z/\rho_A=1.08$ (95\% CI
+0.78--1.67) from curve rescaling, and the decay fits agree (1.04, 0.88--1.28, Supplementary Table~S9 and
+Fig.~S29). Synonymous divergence is lower on the Z ($d_S=0.298$ vs 0.358, Mann--Whitney $p=0.009$),
 giving $R=0.83$ and $\alpha=0.33$ (95\% CI 0.10--0.70), a female mutation rate about three times the male rate.
 Z-linked genes are slightly more constrained (median $d_N/d_S$ 0.082 vs 0.113, $p=0.048$) and lower in GC3 (0.36
 vs 0.42, $p<10^{-16}$). Matching on $d_N/d_S$ leaves $\alpha$ unchanged (0.36), and matching on GC3 raises it to
@@ -208,7 +208,7 @@ vs 0.42, $p<10^{-16}$). Matching on $d_N/d_S$ leaves $\alpha$ unchanged (0.36), 
 confidence limit reaching 1 only under joint matching. Restricting to genes above the autosomal median $d_N/d_S$ leaves only 44 Z genes and gives $\alpha=0.24$ (0--0.65), in line with the other estimates but less precise. Because $R$ estimates $\mu_Z/\mu_A$, the ratio of male Z
 to autosomal diversity ($\pi_Z/\pi_A=0.00563/0.0093=0.61$) implies $N_{e,Z}/N_{e,A}=0.68$--0.76 across these
 estimates, close to the 3/4 expected under an equal breeding sex ratio. Combined with the
-linkage-disequilibrium ratio, this gives $r_m/(r_m+r_f)\approx1.02$--1.14, consistent with achiasmate female
+linkage-disequilibrium ratio, this gives $r_m/(r_m+r_f)\approx1.07$--1.19, consistent with achiasmate female
 meiosis \citep{coffing2026} and inconsistent with equal recombination in the two sexes, which predicts 0.5.
 
 \paragraph{Selective-sweep scan.}
@@ -533,6 +533,12 @@ collapsed duplications and those at 0.90 or less as under-mapped, and the fracti
   \label{sfig:karyoqc}
 \end{figure}
 
+\begin{figure}[h]\centering
+  \includegraphics[width=.6\linewidth]{figS29_ld_decay_zA.png}
+  \caption{\textbf{Decay of linkage disequilibrium on the Z and the autosomes in ZZ males.} $\sigma_D^2=D^2/\pi_2$ from unbiased two-locus statistics for unphased genotypes, pooled over 86 autosomal and nine Z windows of 2~Mb in the 329 ZZ males, by distance between SNPs. Bands are the 95\% range of 1{,}000 bootstrap resamples of windows. The two curves superimpose, and the distance rescaling that best maps the Z curve onto the autosomal one gives $\rho_Z/\rho_A=1.08$ (95\% CI 0.78--1.67).}
+  \label{sfig:ldzA}
+\end{figure}
+
 \section*{Supplementary tables}
 
 \input{sampling_table}
@@ -724,8 +730,8 @@ collapsed duplications and those at 0.90 or less as under-mapped, and the fracti
     \toprule
     Linkage disequilibrium & & $\rho_Z/\rho_A$ & 95\% CI \\
     \midrule
-    Ohta--Kimura decay fit & & 1.04 & 0.88--1.28 \\
     Curve rescaling & & 1.08 & 0.78--1.67 \\
+    Ohta--Kimura decay fit & & 1.04 & 0.88--1.28 \\
     \midrule
     Synonymous divergence & Z / autosomal genes & $R$ (95\% CI) & $\alpha$ (95\% CI) \\
     \midrule
