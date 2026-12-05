@@ -33,21 +33,23 @@ Supplementary figures are numbered by first citation in main.tex (renumbered 202
 | S9 | `figS9_abcrf_confusion.png` | see supplement.tex (sfig:abcconf) | Confusion matrix of the ABC-RF model choice for the chromosome-2 inversion. |
 | S10 | `figS10a_npe_posterior.png`, `figS10b_npe_trajectories.png` | see supplement.tex (sfig:profiles) | Posterior of the balancing model with gene flux for the chromosome-2 inversion |
 | S11 | `figS11_npe_ppc.png` | see supplement.tex (sfig:abcppc) | Posterior predictive check of the balancing model with gene flux. |
-| S12 | `figS12_joint_sfs.png` | (upstream) | Joint 2D SFS, AA vs BB arrangement |
-| S13 | `figS13_inversion_go_qq.png` | `plot_inversion_go_qq.py` (+ `inversion_go_permutation_null.py`) | Inversion-gene GO enrichment is null (permutation QQ) |
-| S14 | `figS14_recomb_boxplots.png` | scripts/plot_recomb_boxplots.py | Per-chromosome male recombination rate (200-rep bootstrap-corrected), with r_Z/r_A |
-| S15 | `figS15_recomb_selection.png` | `plot_recomb_selection.py` | Recombination, gene proximity and selection efficacy |
-| S16 | `figS16_chr1_recomb_landscape.png` | `plot_chr1_recomb_landscape.py` | chr1 male ReLERNN landscape (200-rep corrected) + CIs; masked block and centromere gap; compressed dynamic range |
-| S17 | `figS17_mkado.png` | `plot_supp_mkado.py` | Per-gene McDonald–Kreitman neutrality index (volcano) |
-| S18 | `figS18_pi_blocks_by_division.png` | see supplement.tex (sfig:piblocks) | The 22 elevated-diversity blocks are shared by every sampling division. |
-| S19 | `figS19_block_ld_triangles.png` | see supplement.tex (sfig:blockld) | The elevated-diversity blocks carry no inversion-like linkage disequilibrium. |
-| S20 | `figS20_confusion.png` | (upstream) | Sweep-classifier confusion matrix |
-| S21 | `figS21_pipeline.png` | `plot_pipeline_schematic.py` | The selective-sweep scan pipeline |
-| S22 | `figS22_markov.png` | `fig_markov.py` | Recombination-aware Markov decoder for Tier-1 calls |
-| S23 | `figS23_tier1_manhattan.png` | `plot_tier1_manhattan.py` | Genome-wide Tier-1 sweep calls (autosomes + chrZ) |
-| S24 | `figS24_gsea.png` | `plot_gsea.py` | GO enrichment of the sweep genes (Tier-1 vs BGS-robust) |
-| S25 | `figS25_go_network.png` | `plot_go_network.py` | GO enrichment map (BGS-robust sweep genes) |
-| S26 | `figS26_diversity_boxplots.png` | `plot_diversity.py` | Per-chromosome diversity & Tajima's D |
+| S12 | `figS12_fulllength.png` | `figS12_fulllength.py` | Validation at the full length of the inversion: 40-kb NPE vs full-length rejection ABC, long-tract rate and length |
+| S13 | `figS12_joint_sfs.png` | (upstream) | Joint 2D SFS, 2a vs 2+ arrangement |
+| S14 | `figS13_inversion_go_qq.png` | `plot_inversion_go_qq.py` (+ `inversion_go_permutation_null.py`) | Inversion-gene GO enrichment is null (permutation QQ) |
+| S15 | `figS14_recomb_boxplots.png` | scripts/plot_recomb_boxplots.py | Per-chromosome male recombination rate (200-rep bootstrap-corrected), with r_Z/r_A |
+| S16 | `figS15_recomb_selection.png` | `plot_recomb_selection.py` | Recombination, gene proximity and selection efficacy |
+| S17 | `figS16_chr1_recomb_landscape.png` | `plot_chr1_recomb_landscape.py` | chr1 male ReLERNN landscape (200-rep corrected) + CIs; masked block and centromere gap; compressed dynamic range |
+| S18 | `figS17_mkado.png` | `plot_supp_mkado.py` | Per-gene McDonald–Kreitman neutrality index (volcano) |
+| S19 | `figS18_pi_blocks_by_division.png` | see supplement.tex (sfig:piblocks) | The 22 elevated-diversity blocks are shared by every sampling division. |
+| S20 | `figS19_block_ld_triangles.png` | see supplement.tex (sfig:blockld) | The elevated-diversity blocks carry no inversion-like linkage disequilibrium. |
+| S21 | `figS20_confusion.png` | (upstream) | Sweep-classifier confusion matrix |
+| S22 | `figS21_pipeline.png` | `plot_pipeline_schematic.py` | The selective-sweep scan pipeline |
+| S23 | `figS22_markov.png` | `fig_markov.py` | Recombination-aware Markov decoder for Tier-1 calls |
+| S24 | `figS23_tier1_manhattan.png` | `plot_tier1_manhattan.py` | Genome-wide Tier-1 sweep calls (autosomes + chrZ) |
+| S25 | `figS24_gsea.png` | `plot_gsea.py` | GO enrichment of the sweep genes (Tier-1 vs BGS-robust) |
+| S26 | `figS25_go_network.png` | `plot_go_network.py` | GO enrichment map (BGS-robust sweep genes) |
+| S27 | `figS26_diversity_boxplots.png` | `plot_diversity.py` | Per-chromosome diversity & Tajima's D |
+| S28 | `figS27_karyotype_qc.png` | `plot_karyotype_qc.py` | Karyotype QC |
 
 ## Tables
 
