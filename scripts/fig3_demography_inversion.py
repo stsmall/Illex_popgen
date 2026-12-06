@@ -4,9 +4,7 @@ Panel a: population size history (composite) -- Ne over time, overlaying (each w
     computed, not fabricated, uncertainty where available) Stairway Plot 2
     (median + 95% CI), the moments 2-epoch growth model + its Godambe (GIM)
     parameter-CI envelope. GONE2 is not shown (dropped 2026-12-05: it needs every chromosome to span >20 cM, so it
-    cannot run at the ReLERNN rate of 0.24 cM/Mb, and an assumed rate is not informative). Same plotting logic
-    and data as fig3a_demography_composite.py (same directory), the standalone
-    version of this panel:
+    cannot run at the ReLERNN rate of 0.24 cM/Mb, and an assumed rate is not informative). Data:
       - stairway: steps/08_demography/stairway_out/*.final.summary
       - moments: analytic 2-epoch exponential-growth curve (N_ANC=547928,
         N0=6808096, T=769519 generations) + N(t) envelope from
@@ -34,7 +32,7 @@ import numpy as np
 import pandas as pd
 
 # =====================================================================
-# Panel a data -- identical sources/logic to fig3a_demography_composite.py
+# Panel a data
 # =====================================================================
 STAIRWAY = ("/sietch_colab/data_share/illex/popgen_data/analysis/steps/08_demography/"
             "stairway_out/Illex_illecebrosus_baker633.final.summary")
@@ -78,7 +76,7 @@ gs = GridSpec(2, 2, figure=fig, height_ratios=[1.05, 0.92],
 
 LETTER_KW = dict(fontweight="bold", fontsize=13)
 
-# ---- a: demography composite (fig3a_demography_composite.py, verbatim) ----
+# ---- a: demography composite ----
 ax_a = fig.add_subplot(gs[0, :])
 
 # moments Godambe (GIM) parameter-CI envelope on N(t)

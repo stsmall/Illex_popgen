@@ -18,7 +18,7 @@ selection scan). **Every analysis we ran is represented somewhere** (main or sup
   - B. **FST across chr2** — split from current inversion-object panel a, text→caption
   - C. **per-arrangement diversity** (π_AA, π_BB, dxy) — split from panel b, text→caption
 - **Fig 3 — Demography.**
-  - A. **Population-size history composite** (Stairway2 + moments + GONE2) — *build composite*
+  - A. **Population-size history composite** (Stairway2 + moments) — *build composite*
   - B. **Inversion frequency history** (current fitted-history fig: trajectory + Δχ² panels), text→caption
 - **Fig 4 — Recombination (single composite, WITH chr2).**
   - A. genome-wide autosomal landscape, **sex-averaged (M+F combined)**, chr2 inversion shaded — use `mapdf.tsv`
@@ -54,7 +54,7 @@ selection scan). **Every analysis we ran is represented somewhere** (main or sup
 | Fig 5B Manhattan | ✅ genome.preds + windows.tsv | plot script |
 | Fig 2A chr2 PCA | ✅ chr2_karyo_coords.tsv | plot script |
 | Fig 2B/C, Fig 3B, S breakpoints, S jSFS redraw | ✅ (msinv) | edit `figures_inversion.py` |
-| Fig 3A demography composite | ✅ stairway_out + moments + GONE2 | build composite |
+| Fig 3A demography composite | ✅ stairway_out + moments | build composite |
 | Fig 5A pipeline schematic | n/a (diagram) | draw (TikZ or matplotlib) |
 | Fig 1A/B autosomal + Z PCA, per-chrom PCA, FST matrix | ❌ **new computation** | run PCA/FST (pg_gpu/plink) |
 | S mkado α + DoS scatter | ✅ mkado results | plot script |

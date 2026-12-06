@@ -31,7 +31,7 @@ Requires `pdflatex` and `bibtex` (TeX Live). `main.pdf` is ~16 pp.
 
 ## Before submission — required
 1. **`references.bib`** — complete every entry (DOI/pages) and resolve the rows
-   marked `CONFIRM` (esp. `baker2025`: fill the real Baker et al. citation; GONE2,
+   marked `CONFIRM` (esp. `baker2025`: fill the real Baker et al. citation;
    SLiM 5, tskit, Pfam release, SQANTI3 version).
 2. **Author list, affiliations, acknowledgements, funding** — placeholders in `main.tex`.
 3. **Abstract** — tighten to the target journal's word limit.
